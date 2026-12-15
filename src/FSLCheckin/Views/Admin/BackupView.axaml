@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FSLCheckin.ViewModels.Admin"
+             x:Class="FSLCheckin.Views.Admin.BackupView"
+             x:DataType="vm:BackupViewModel">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="25">
+
+        <TextBlock Grid.Row="0" Text="Datensicherung" FontSize="24" FontWeight="Bold" Margin="0,0,0,15" />
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="20" MaxWidth="820" HorizontalAlignment="Left">
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Datenbank (hier liegen alle Daten)" FontSize="16" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding DatenbankPfad, Mode=OneWay}" IsReadOnly="True" FontSize="13" />
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Automatische Sicherungen" FontSize="16" FontWeight="SemiBold" />
+                    <TextBlock Text="Bei jedem Programmstart, nach jedem Kurs und beim Beenden. Pro Tag eine Datei, die letzten 60 bleiben erhalten."
+                               FontSize="13" Foreground="Gray" TextWrapping="Wrap" />
+                    <TextBox Text="{Binding BackupOrdner, Mode=OneWay}" IsReadOnly="True" FontSize="13" />
+                    <TextBlock Text="{Binding LokalText}" FontSize="14" FontWeight="SemiBold" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button Content="💾 Jetzt sichern" Command="{Binding JetztSichernCommand}"
+                            FontSize="15" FontWeight="Bold" Padding="15,10" />
+                    <Button Content="📂 Ordner öffnen" Command="{Binding BackupOrdnerOeffnenCommand}"
+                            FontSize="15" Padding="15,10" />
+                </StackPanel>
+
+                <TextBlock Text="{Binding StatusMessage}" FontSize="14" TextWrapping="Wrap"
+                           IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+                <TextBlock Text="Hinweis: Diese Sicherungen liegen auf dem Laptop. Kopiere den Ordner gelegentlich auf einen USB-Stick. Eine automatische Kopie auf Stick oder Cloud folgt im nächsten Schritt."
+                           FontSize="13" Foreground="Gray" TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <Button Grid.Row="2" Content="← Zurück" Command="{Binding ZurueckCommand}"
+                FontSize="14" Padding="15,8" Margin="0,15,0,0" />
+    </Grid>
+
+</UserControl>

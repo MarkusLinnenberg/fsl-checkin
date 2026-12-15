@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FSLCheckin.ViewModels.Admin"
+             x:Class="FSLCheckin.Views.Admin.AdminLoginView"
+             x:DataType="vm:AdminLoginViewModel">
+
+    <Grid RowDefinitions="*,Auto,Auto,Auto,Auto,*"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          Width="450">
+
+        <TextBlock Grid.Row="1" Text="{Binding Titel}"
+                   FontSize="28" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0,0,0,15" />
+
+        <TextBlock Grid.Row="2" Text="{Binding Hinweis}"
+                   FontSize="15" TextWrapping="Wrap" Margin="0,0,0,20" />
+
+        <StackPanel Grid.Row="3" Spacing="10">
+            <TextBlock Text="Passwort:" FontSize="16" />
+            <TextBox Name="PasswortField"
+                     Text="{Binding PasswortInput, Mode=TwoWay}"
+                     PasswordChar="•"
+                     FontSize="16" Height="40"
+                     KeyDown="OnKeyDown" />
+
+            <!-- Nur bei der Ersteinrichtung sichtbar -->
+            <StackPanel Spacing="10" IsVisible="{Binding IstErsteinrichtung}">
+                <TextBlock Text="Passwort wiederholen:" FontSize="16" />
+                <TextBox Name="WiederholungField"
+                         Text="{Binding PasswortWiederholung, Mode=TwoWay}"
+                         PasswordChar="•"
+                         FontSize="16" Height="40"
+                         KeyDown="OnKeyDown" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" Margin="0,10,0,0">
+                <Button Content="Zurück" Command="{Binding ZurueckCommand}"
+                        FontSize="14" Padding="15,8" />
+                <Button Content="{Binding BestaetigenText}" Command="{Binding PasswortBestaetigenCommand}"
+                        FontSize="14" FontWeight="Bold" Padding="15,8" />
+            </StackPanel>
+        </StackPanel>
+
+        <TextBlock Grid.Row="4" Text="{Binding StatusMessage}"
+                   FontSize="14" TextWrapping="Wrap" Margin="0,15,0,0"
+                   HorizontalAlignment="Center"
+                   IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,89 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FSLCheckin.ViewModels"
+             x:Class="FSLCheckin.Views.KursauswahlView"
+             x:DataType="vm:KursauswahlViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="30">
+
+        <!-- Header mit Trainer-Name und Abmelden -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Trainer:"
+                           FontSize="18"
+                           VerticalAlignment="Center" />
+                <TextBlock Text="{Binding TrainerName}"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+            <Button Grid.Column="1"
+                    Content="Abmelden"
+                    Command="{Binding AbmeldenCommand}"
+                    FontSize="14"
+                    Padding="15,8" />
+        </Grid>
+
+        <!-- Überschrift -->
+        <TextBlock Grid.Row="1"
+                   Text="Kurs auswählen:"
+                   FontSize="22"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,15" />
+
+        <!-- Kursliste -->
+        <ListBox Grid.Row="2"
+                 ItemsSource="{Binding Kurse}"
+                 SelectedItem="{Binding AusgewaehlterKurs}"
+                 FontSize="16"
+                 Margin="0,0,0,15">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto,120,120" Margin="5,8">
+                        <TextBlock Grid.Column="0"
+                                   Text="{Binding Bezeichnung}"
+                                   FontSize="16"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1"
+                                   Text="⛔ Aufnahmestopp"
+                                   FontSize="13"
+                                   Foreground="Firebrick"
+                                   Margin="10,0,10,0"
+                                   VerticalAlignment="Center"
+                                   IsVisible="{Binding IstAufnahmestopp}" />
+                        <TextBlock Grid.Column="2"
+                                   Text="{Binding Wochentag}"
+                                   FontSize="14"
+                                   Foreground="Gray"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="3"
+                                   Text="{Binding ZeitText}"
+                                   FontSize="14"
+                                   Foreground="Gray"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Kurs starten Button -->
+        <Button Grid.Row="3"
+                Content="Kurs starten"
+                Command="{Binding KursStartenCommand}"
+                FontSize="18"
+                FontWeight="Bold"
+                Padding="30,12"
+                HorizontalAlignment="Center"
+                Margin="0,0,0,15" />
+
+        <!-- Statusnachricht -->
+        <TextBlock Grid.Row="4"
+                   Text="{Binding StatusMessage}"
+                   FontSize="15"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"
+                   IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+    </Grid>
+
+</UserControl>

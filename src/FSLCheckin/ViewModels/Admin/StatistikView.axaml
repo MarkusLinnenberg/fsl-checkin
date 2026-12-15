@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FSLCheckin.ViewModels.Admin"
+             x:Class="FSLCheckin.Views.Admin.StatistikView"
+             x:DataType="vm:StatistikViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="25">
+
+        <TextBlock Grid.Row="0" Text="Auswertungen &amp; Export" FontSize="24" FontWeight="Bold" Margin="0,0,0,10" />
+
+        <!-- Zeitraum-Filter -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <TextBlock Text="Von:" FontSize="14" VerticalAlignment="Center" />
+            <DatePicker SelectedDate="{Binding VonDatum}" FontSize="14" />
+            <TextBlock Text="Bis:" FontSize="14" VerticalAlignment="Center" />
+            <DatePicker SelectedDate="{Binding BisDatum}" FontSize="14" />
+            <Button Content="Daten laden" Command="{Binding DatenLadenCommand}" FontSize="14" Padding="12,6" FontWeight="Bold" />
+        </StackPanel>
+
+        <!-- Zusatz-Filter + Export-Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+            <TextBlock Text="Trainer:" FontSize="13" VerticalAlignment="Center" />
+            <ComboBox ItemsSource="{Binding TrainerAuswahl}"
+                      SelectedItem="{Binding AusgewaehlterTrainer}"
+                      PlaceholderText="Alle Trainer"
+                      DisplayMemberBinding="{Binding ListenName}"
+                      Width="180" FontSize="13" />
+            <Button Content="✕" Command="{Binding TrainerFilterResetCommand}"
+                    FontSize="11" Padding="6,3" VerticalAlignment="Center" ToolTip.Tip="Filter zurücksetzen" />
+
+            <TextBlock Text="Kurs:" FontSize="13" VerticalAlignment="Center" Margin="10,0,0,0" />
+            <ComboBox ItemsSource="{Binding KursAuswahl}"
+                      SelectedItem="{Binding AusgewaehlterKurs}"
+                      PlaceholderText="Alle Kurse"
+                      DisplayMemberBinding="{Binding Bezeichnung}"
+                      Width="180" FontSize="13" />
+            <Button Content="✕" Command="{Binding KursFilterResetCommand}"
+                    FontSize="11" Padding="6,3" VerticalAlignment="Center" ToolTip.Tip="Filter zurücksetzen" />
+
+            <Button Content="📄 CSV" Command="{Binding ExportCsvCommand}" FontSize="13" Padding="10,5" Margin="15,0,0,0" />
+            <Button Content="📑 PDF" Command="{Binding ExportPdfCommand}" FontSize="13" Padding="10,5" />
+        </StackPanel>
+
+        <!-- Tabs -->
+        <TabControl Grid.Row="3" SelectedIndex="{Binding AusgewaehlterTab}" FontSize="14">
+
+            <TabItem Header="Trainer-Stunden">
+                <DataGrid ItemsSource="{Binding TrainerEinheiten}"
+                          IsReadOnly="True" GridLinesVisibility="Horizontal" FontSize="13" Margin="0,10,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Trainer" Binding="{Binding TrainerName}" Width="250" />
+                        <DataGridTextColumn Header="Kurs" Binding="{Binding Kurs}" Width="250" />
+                        <DataGridTextColumn Header="Datum" Binding="{Binding Datum}" Width="120" />
+                        <DataGridTextColumn Header="Uhrzeit" Binding="{Binding Uhrzeit}" Width="100" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Teilnehmer-Anwesenheit">
+                <DataGrid ItemsSource="{Binding TeilnehmerBesuche}"
+                          IsReadOnly="True" GridLinesVisibility="Horizontal" FontSize="13" Margin="0,10,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Teilnehmer" Binding="{Binding TeilnehmerName}" Width="250" />
+                        <DataGridTextColumn Header="Kurs" Binding="{Binding Kurs}" Width="250" />
+                        <DataGridTextColumn Header="Datum" Binding="{Binding Datum}" Width="120" />
+                        <DataGridTextColumn Header="Uhrzeit" Binding="{Binding Uhrzeit}" Width="100" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Kurs-Auslastung">
+                <DataGrid ItemsSource="{Binding KursAuslastung}"
+                          IsReadOnly="True" GridLinesVisibility="Horizontal" FontSize="13" Margin="0,10,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Kurs" Binding="{Binding Kurs}" Width="250" />
+                        <DataGridTextColumn Header="Einheiten" Binding="{Binding AnzahlEinheiten}" Width="100" />
+                        <DataGridTextColumn Header="Ø Teilnehmer" Binding="{Binding DurchschnittTeilnehmer}" Width="130" />
+                        <DataGridTextColumn Header="Min" Binding="{Binding MinTeilnehmer}" Width="80" />
+                        <DataGridTextColumn Header="Max" Binding="{Binding MaxTeilnehmer}" Width="80" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- Status -->
+        <TextBlock Grid.Row="4" Text="{Binding StatusMessage}" FontSize="12" Margin="0,10,0,10"
+                   TextWrapping="Wrap"
+                   IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+        <Button Grid.Row="5" Content="← Zurück" Command="{Binding ZurueckCommand}"
+                FontSize="14" Padding="15,8" />
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FSLCheckin.ViewModels"
+             x:Class="FSLCheckin.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+
+    <Grid RowDefinitions="*,Auto,Auto,Auto,*,Auto"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          Width="500">
+
+        <!-- Titel -->
+        <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,0,0,40">
+            <TextBlock Text="FSL-Checkin"
+                       FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" />
+            <TextBlock Text="Freizeit-Sportverein Lehen e.V."
+                       FontSize="18" HorizontalAlignment="Center" Foreground="Gray" Margin="0,5,0,0" />
+        </StackPanel>
+
+        <!-- Anweisung + Eingabefeld -->
+        <StackPanel Grid.Row="2" Spacing="15">
+            <TextBlock Text="Bitte Trainerausweis scannen"
+                       FontSize="20" HorizontalAlignment="Center" />
+            <TextBox Name="BarcodeField"
+                     Text="{Binding BarcodeInput, Mode=TwoWay}"
+                     PlaceholderText="Barcode hier scannen oder eintippen..."
+                     FontSize="18" Height="45" HorizontalAlignment="Stretch"
+                     KeyDown="OnBarcodeKeyDown" />
+        </StackPanel>
+
+        <!-- Statusnachricht -->
+        <TextBlock Grid.Row="3" Text="{Binding StatusMessage}"
+                   FontSize="16" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,20,0,0"
+                   IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+        <!-- Dev-Button unten rechts -->
+        <Button Grid.Row="5" Content="Admin"
+                Command="{Binding AdminBereichOeffnenCommand}"
+                FontSize="12" Padding="10,5"
+                HorizontalAlignment="Right" Margin="0,20,0,0"
+                Opacity="0.6" />
+    </Grid>
+
+</UserControl>

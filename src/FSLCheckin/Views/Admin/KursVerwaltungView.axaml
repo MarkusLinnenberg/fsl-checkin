@@ -1,0 +1,123 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FSLCheckin.ViewModels.Admin"
+             x:Class="FSLCheckin.Views.Admin.KursVerwaltungView"
+             x:DataType="vm:KursVerwaltungViewModel">
+
+    <Panel>
+        <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="25">
+
+            <TextBlock Grid.Row="0" Text="Kurse verwalten" FontSize="24" FontWeight="Bold" Margin="0,0,0,15" />
+
+            <!-- Buttons -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                <Button Content="+ Neu" Command="{Binding NeuAnlegenCommand}" FontSize="14" Padding="12,6" />
+                <Button Content="✏️ Bearbeiten" Command="{Binding BearbeitenCommand}" FontSize="14" Padding="12,6" />
+                <Button Content="⛔ Aufnahmestopp an/aus" Command="{Binding AufnahmestoppToggleCommand}" FontSize="14" Padding="12,6" />
+                <Button Content="🔄 Aktiv/Inaktiv" Command="{Binding AktivToggleCommand}" FontSize="14" Padding="12,6" />
+            </StackPanel>
+
+            <!-- Kursliste (sortiert nach Wochentag und Uhrzeit) -->
+            <DataGrid Grid.Row="2"
+                      ItemsSource="{Binding KursListe}"
+                      SelectedItem="{Binding AusgewaehlterKurs}"
+                      IsReadOnly="True"
+                      CanUserSortColumns="False"
+                      GridLinesVisibility="Horizontal"
+                      FontSize="14">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Tag" Binding="{Binding Wochentag}" Width="100" />
+                    <DataGridTextColumn Header="Zeit" Binding="{Binding ZeitText}" Width="110" />
+                    <DataGridTextColumn Header="Bezeichnung" Binding="{Binding Bezeichnung}" Width="*" />
+                    <DataGridTextColumn Header="Zusatz" Binding="{Binding ZusatzbeitragBezeichnung}" Width="75" />
+                    <DataGridTextColumn Header="Max. Trainer" Binding="{Binding MaxTrainer}" Width="110" />
+                    <DataGridCheckBoxColumn Header="Aufnahmestopp" Binding="{Binding IstAufnahmestopp}" Width="135" />
+                    <DataGridCheckBoxColumn Header="Aktiv" Binding="{Binding IstAktiv}" Width="65" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock Grid.Row="3" Text="{Binding StatusMessage}" FontSize="14" Margin="0,10,0,10"
+                       IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+            <Button Grid.Row="4" Content="← Zurück" Command="{Binding ZurueckCommand}"
+                    FontSize="14" Padding="15,8" />
+        </Grid>
+
+        <!-- Formular-Overlay -->
+        <Border IsVisible="{Binding IstFormularSichtbar}"
+                Background="#80000000" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <Border Background="White" CornerRadius="8" Padding="30" Width="500" Margin="20"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    BoxShadow="0 4 20 0 #40000000">
+                <ScrollViewer>
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="{Binding FormularTitel}" FontSize="18" FontWeight="Bold" />
+                        <Separator />
+
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="Bezeichnung:" FontSize="14" />
+                            <TextBox Text="{Binding FormBezeichnung, Mode=TwoWay}" FontSize="14" Height="35" />
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="*,20,*">
+                            <StackPanel Grid.Column="0" Spacing="5">
+                                <TextBlock Text="Sportart:" FontSize="14" />
+                                <TextBox Text="{Binding FormSportart, Mode=TwoWay}" FontSize="14" Height="35" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="5">
+                                <TextBlock Text="Zielgruppe:" FontSize="14" />
+                                <TextBox Text="{Binding FormZielgruppe, Mode=TwoWay}" FontSize="14" Height="35" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,15,100,15,100">
+                            <StackPanel Grid.Column="0" Spacing="5">
+                                <TextBlock Text="Wochentag:" FontSize="14" />
+                                <ComboBox ItemsSource="{Binding Wochentage}"
+                                          SelectedItem="{Binding FormWochentag}"
+                                          FontSize="14" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="5">
+                                <TextBlock Text="Beginn:" FontSize="14" />
+                                <TextBox Text="{Binding FormUhrzeit, Mode=TwoWay}" FontSize="14" Height="35"
+                                         PlaceholderText="17:30" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="4" Spacing="5">
+                                <TextBlock Text="Ende:" FontSize="14" />
+                                <TextBox Text="{Binding FormEndeUhrzeit, Mode=TwoWay}" FontSize="14" Height="35"
+                                         PlaceholderText="19:00" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,20,*">
+                            <StackPanel Grid.Column="0" Spacing="5">
+                                <TextBlock Text="Max. Trainer:" FontSize="14" />
+                                <ComboBox ItemsSource="{Binding MaxTrainerWerte}"
+                                          SelectedItem="{Binding FormMaxTrainer}"
+                                          FontSize="14" Width="110" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="2" Content="Aufnahmestopp (keine Schnupperkarten)"
+                                      IsChecked="{Binding FormAufnahmestopp}"
+                                      FontSize="14" VerticalAlignment="Bottom" />
+                        </Grid>
+
+                        <CheckBox Content="Zusatzbeitrag erforderlich" IsChecked="{Binding FormZusatzbeitrag}" FontSize="14" />
+                        <StackPanel Spacing="5" IsVisible="{Binding FormZusatzbeitrag}">
+                            <TextBlock Text="Zusatzbeitrag-Bezeichnung (z.B. Judo):" FontSize="14" />
+                            <TextBox Text="{Binding FormZusatzbeitragBezeichnung, Mode=TwoWay}" FontSize="14" Height="35" />
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding FormFehler}" FontSize="14" Foreground="Red" TextWrapping="Wrap"
+                                   IsVisible="{Binding FormFehler, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" Margin="0,10,0,0">
+                            <Button Content="Abbrechen" Command="{Binding FormularAbbrechenCommand}" FontSize="14" Padding="12,6" />
+                            <Button Content="Speichern" Command="{Binding SpeichernCommand}" FontSize="14" FontWeight="Bold" Padding="12,6" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Border>
+    </Panel>
+
+</UserControl>

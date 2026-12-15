@@ -1,0 +1,52 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FSLCheckin.ViewModels"
+        xmlns:vmAdmin="using:FSLCheckin.ViewModels.Admin"
+        xmlns:views="using:FSLCheckin.Views"
+        xmlns:adminViews="using:FSLCheckin.Views.Admin"
+        x:Class="FSLCheckin.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding Titel}"
+        Width="1024" Height="700"
+        MinWidth="800" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataTemplates>
+        <DataTemplate DataType="{x:Type vm:LoginViewModel}">
+            <views:LoginView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:KursauswahlViewModel}">
+            <views:KursauswahlView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AktiveEinheitViewModel}">
+            <views:AktiveEinheitView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ZusammenfassungViewModel}">
+            <views:ZusammenfassungView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmAdmin:AdminLoginViewModel}">
+            <adminViews:AdminLoginView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmAdmin:AdminMenuViewModel}">
+            <adminViews:AdminMenuView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmAdmin:TrainerVerwaltungViewModel}">
+            <adminViews:TrainerVerwaltungView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmAdmin:TeilnehmerVerwaltungViewModel}">
+            <adminViews:TeilnehmerVerwaltungView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmAdmin:KursVerwaltungViewModel}">
+            <adminViews:KursVerwaltungView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmAdmin:StatistikViewModel}">
+            <adminViews:StatistikView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmAdmin:BackupViewModel}">
+            <adminViews:BackupView />
+        </DataTemplate>
+    </Window.DataTemplates>
+
+    <ContentControl Content="{Binding CurrentView}" />
+
+</Window>

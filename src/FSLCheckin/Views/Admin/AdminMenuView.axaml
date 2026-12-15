@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FSLCheckin.ViewModels.Admin"
+             x:Class="FSLCheckin.Views.Admin.AdminMenuView"
+             x:DataType="vm:AdminMenuViewModel">
+
+    <Panel>
+        <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="30">
+
+            <TextBlock Grid.Row="0" Text="Admin-Bereich" FontSize="28" FontWeight="Bold" Margin="0,0,0,30" />
+
+            <StackPanel Grid.Row="1" Spacing="12" Width="350" HorizontalAlignment="Left">
+                <Button Content="👤 Trainer verwalten" Command="{Binding TrainerVerwaltenCommand}"
+                        FontSize="16" Padding="20,12" HorizontalAlignment="Stretch" />
+                <Button Content="👥 Teilnehmer verwalten" Command="{Binding TeilnehmerVerwaltenCommand}"
+                        FontSize="16" Padding="20,12" HorizontalAlignment="Stretch" />
+                <Button Content="📋 Kurse verwalten" Command="{Binding KurseVerwaltenCommand}"
+                        FontSize="16" Padding="20,12" HorizontalAlignment="Stretch" />
+                <Button Content="📊 Auswertungen &amp; Export" Command="{Binding AuswertungenCommand}"
+                        FontSize="16" Padding="20,12" HorizontalAlignment="Stretch" />
+                <Button Content="🔑 Passwort ändern" Command="{Binding PasswortAendernOeffnenCommand}"
+                        FontSize="16" Padding="20,12" HorizontalAlignment="Stretch" />
+                <Button Content="💾 Datensicherung" Command="{Binding DatensicherungOeffnenCommand}"
+                        FontSize="16" Padding="20,12" HorizontalAlignment="Stretch" />
+            </StackPanel>
+
+            <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" FontSize="14" TextWrapping="Wrap" Margin="0,10,0,10"
+                       IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+            <Button Grid.Row="3" Content="Zurück zum Startbildschirm"
+                    Command="{Binding ZurueckCommand}"
+                    FontSize="14" Padding="15,8" HorizontalAlignment="Left" />
+        </Grid>
+
+        <!-- Dialog: Passwort ändern -->
+        <Border IsVisible="{Binding IstPasswortDialogSichtbar}"
+                Background="#80000000" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <Border Background="White" CornerRadius="8" Padding="30" Width="450"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    BoxShadow="0 4 20 0 #40000000">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="PASSWORT ÄNDERN" FontSize="18" FontWeight="Bold" />
+                    <Separator />
+
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="Aktuelles Passwort:" FontSize="14" />
+                        <TextBox Text="{Binding AltesPasswort, Mode=TwoWay}" PasswordChar="•" FontSize="14" Height="35" />
+                    </StackPanel>
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="{Binding NeuesPasswortLabel}" FontSize="14" />
+                        <TextBox Text="{Binding NeuesPasswort, Mode=TwoWay}" PasswordChar="•" FontSize="14" Height="35" />
+                    </StackPanel>
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="Neues Passwort wiederholen:" FontSize="14" />
+                        <TextBox Text="{Binding NeuesPasswortWiederholung, Mode=TwoWay}" PasswordChar="•" FontSize="14" Height="35" />
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding PasswortDialogStatus}" FontSize="14" Foreground="Red" TextWrapping="Wrap"
+                               IsVisible="{Binding PasswortDialogStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" Margin="0,10,0,0">
+                        <Button Content="Abbrechen" Command="{Binding PasswortAendernAbbrechenCommand}"
+                                FontSize="14" Padding="12,6" />
+                        <Button Content="Speichern" Command="{Binding PasswortAendernSpeichernCommand}"
+                                FontSize="14" FontWeight="Bold" Padding="12,6" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Panel>
+
+</UserControl>

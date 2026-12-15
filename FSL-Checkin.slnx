@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FSLCheckin.Tests/FSLCheckin.Tests.csproj" />
+    <Project Path="src/FSLCheckin/FSLCheckin.csproj" />
+  </Folder>
+</Solution>
