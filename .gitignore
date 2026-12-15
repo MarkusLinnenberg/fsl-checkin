@@ -1,0 +1,31 @@
+# Build-Ausgaben
+bin/
+obj/
+artifacts/
+publish/
+TestResults/
+*.user
+*.log
+
+# Editor und Betriebssystem
+.vs/
+.vscode/
+.idea/
+.DS_Store
+._*
+Thumbs.db
+
+# Daten: dürfen NIE ins Repository (personenbezogen!)
+# Für erfundene Testdateien später gezielt eine Ausnahme ergänzen, z. B. !tests/Testdaten/beispiel.csv
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+Backups/
+export/
+*.csv
+*.xlsx
+
+# Lokale Hilfsdateien (Chat-Export)
+projekt_export*.txt
+export_projekt.py
