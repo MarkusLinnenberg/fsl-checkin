@@ -34,6 +34,7 @@ Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+Name: "demodesktopicon"; Description: "Verknuepfung FSL-Checkin Demo (mit Beispieldaten) auf dem Desktop anlegen"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
 Source: "..\artifacts\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -42,6 +43,7 @@ Source: "..\artifacts\publish\*"; DestDir: "{app}"; Flags: ignoreversion recurse
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExeName}"
 Name: "{autoprograms}\{#AppName} Demo"; Filename: "{app}\{#AppExeName}"; Parameters: "--demo"; Comment: "Mit Beispieldaten, getrennt von den echten Daten"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
+Name: "{autodesktop}\{#AppName} Demo"; Filename: "{app}\{#AppExeName}"; Parameters: "--demo"; Comment: "Mit Beispieldaten, getrennt von den echten Daten"; Tasks: demodesktopicon
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "FSL-Checkin starten"; Flags: nowait postinstall skipifsilent
